@@ -157,7 +157,9 @@ class GovDateInput(GovFormBase):
         if field.raw_data is not None:
             day, month, year = field.raw_data
         elif field.data:
-            day, month, year = field.data.strftime("%d %m %Y").split(" ")
+            day = str(field.data.day)
+            month = str(field.data.month)
+            year = field.data.strftime("%Y")
 
         params.setdefault(
             "fieldset",
